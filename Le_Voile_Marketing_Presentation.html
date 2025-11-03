@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Voile - عرض تقديمي تسويقي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-after: always;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f4f9 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(186, 104, 200, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Slide 1 - Cover */
+        .cover-slide {
+            background: linear-gradient(135deg, #BA68C8 0%, #9C27B0 50%, #CE93D8 100%);
+            color: white;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-placeholder {
+            width: 200px;
+            height: 200px;
+            background: white;
+            border-radius: 50%;
+            margin: 0 auto 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 800;
+            color: #BA68C8;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .tagline {
+            font-size: 20px;
+            font-weight: 400;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 48px;
+            color: #BA68C8;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-right: 8px solid #BA68C8;
+            padding-right: 20px;
+        }
+
+        h3 {
+            font-size: 32px;
+            color: #9C27B0;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 24px;
+            color: #BA68C8;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Content Sections */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .info-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(186, 104, 200, 0.15);
+            border-right: 5px solid #BA68C8;
+            transition: transform 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(186, 104, 200, 0.25);
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #BA68C8 0%, #9C27B0 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(186, 104, 200, 0.3);
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        li {
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+            border-right: 4px solid #CE93D8;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            font-size: 18px;
+        }
+
+        li::before {
+            content: '✦';
+            color: #BA68C8;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 20px;
+        }
+
+        .timeline {
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(186, 104, 200, 0.1);
+        }
+
+        .timeline-year {
+            font-size: 32px;
+            font-weight: 800;
+            color: #BA68C8;
+            min-width: 120px;
+            margin-left: 30px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            font-size: 18px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(186, 104, 200, 0.15);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(186, 104, 200, 0.25);
+        }
+
+        .product-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .product-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #9C27B0;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .link-box {
+            background: linear-gradient(135deg, #f8f4f9 0%, #ffffff 100%);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 2px solid #CE93D8;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .link-box a {
+            color: #9C27B0;
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-all;
+        }
+
+        .link-box a:hover {
+            color: #BA68C8;
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-left: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #CE93D8;
+            color: #9C27B0;
+            font-size: 14px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #CE93D8 0%, #BA68C8 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .price-range {
+            font-size: 24px;
+            font-weight: 700;
+            color: #9C27B0;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        @media print {
+            .slide {
+                page-break-after: always;
+                min-height: 297mm;
+                padding: 40px;
+            }
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .branch-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-right: 4px solid #BA68C8;
+            box-shadow: 0 3px 15px rgba(186, 104, 200, 0.1);
+        }
+
+        .vision-mission {
+            background: linear-gradient(135deg, #BA68C8 0%, #9C27B0 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 40px rgba(186, 104, 200, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+
+        <!-- Slide 1: Cover -->
+        <div class="slide cover-slide">
+            <div class="slide-content">
+                <div class="logo-placeholder">Le Voile</div>
+                <h1>Le Voile</h1>
+                <p class="subtitle">لو ڤوال</p>
+                <p class="tagline">رواد الموضة المحتشمة في مصر منذ 2004</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: نبذة عن الشركة -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>نبذة عن الشركة</h2>
+                <div class="two-column">
+                    <div class="info-box">
+                        <h4>🎯 من نحن</h4>
+                        <p style="font-size: 18px; line-height: 1.8;">
+                            Le Voile هي علامة تجارية مصرية رائدة في تصميم وتصنيع الطرح والملابس المحتشمة.
+                            نجمع بين الأناقة العصرية والجودة العالية لخدمة المرأة المصرية والعربية.
+                        </p>
+                    </div>
+                    <div class="info-box">
+                        <h4>✨ قيمنا</h4>
+                        <ul style="margin: 0;">
+                            <li>الجودة العالية والتصنيع المحلي</li>
+                            <li>الأناقة مع الالتزام بالاحتشام</li>
+                            <li>الابتكار في التصميم</li>
+                            <li>خدمة العملاء المتميزة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="stat-card">
+                        <div class="stat-number">2004</div>
+                        <div class="stat-label">سنة التأسيس</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">+21</div>
+                        <div class="stat-label">عام من الخبرة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: رحلة النجاح -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>رحلة النجاح - Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2004</div>
+                        <div class="timeline-content">
+                            <strong>البداية:</strong> تأسيس Le Voile كأول علامة تجارية متخصصة في الطرح في مصر
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2010</div>
+                        <div class="timeline-content">
+                            <strong>التوسع:</strong> افتتاح أول مصنع للإنتاج المحلي وزيادة عدد الفروع
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-content">
+                            <strong>النمو الرقمي:</strong> إطلاق الموقع الإلكتروني والتواجد القوي على السوشيال ميديا
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-content">
+                            <strong>التنوع:</strong> إضافة خطوط إنتاج جديدة (ملابس كاجوال، مايوهات بوركيني، إكسسوارات)
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <strong>الحاضر:</strong> أكثر من 25 فرع في مصر و201-500 موظف، ورقم 1 في سوق الطرح المصري
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: الإحصائيات الرئيسية -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>الإحصائيات والأرقام</h2>
+                <div class="product-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">+25</div>
+                        <div class="stat-label">فرع في جميع أنحاء مصر</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">201-500</div>
+                        <div class="stat-label">موظف</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">132+</div>
+                        <div class="stat-label">موظف على LinkedIn</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 60px;">مواقع الفروع الرئيسية:</h3>
+                <div class="branches-grid">
+                    <div class="branch-item">
+                        <strong>📍 القاهرة:</strong>
+                        <p>هيليوبوليس، مدينة نصر، المهندسين، المعادي، 6 أكتوبر</p>
+                    </div>
+                    <div class="branch-item">
+                        <strong>📍 الإسكندرية:</strong>
+                        <p>عدة فروع في المدينة</p>
+                    </div>
+                    <div class="branch-item">
+                        <strong>📍 الدلتا:</strong>
+                        <p>المنصورة، الزقازيق، طنطا</p>
+                    </div>
+                    <div class="branch-item">
+                        <strong>📍 مدن أخرى:</strong>
+                        <p>دمنهور وفروع قيد التوسع</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: خطوط المنتجات -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>خطوط المنتجات</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-icon">🧕</div>
+                        <div class="product-name">الطرح والإسكارفات</div>
+                        <div class="product-desc">
+                            للمحجبات وغير المحجبات<br>
+                            (قطن، شيفون، كويتي، حرير، لايكرا)
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon">👗</div>
+                        <div class="product-name">الملابس الكاجوال</div>
+                        <div class="product-desc">
+                            قمصان، بلوزات، هوديز، جينز، فساتين
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon">🏊‍♀️</div>
+                        <div class="product-name">مايوهات بوركيني</div>
+                        <div class="product-desc">
+                            ملابس سباحة محتشمة بتصاميم عصرية
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon">💎</div>
+                        <div class="product-name">الإكسسوارات</div>
+                        <div class="product-desc">
+                            دبابيس، بروشات، أندر كاب، هيد باند
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon">🤲</div>
+                        <div class="product-name">ملابس الصلاة</div>
+                        <div class="product-desc">
+                            إسدال بأنواع مختلفة (قطن، ساتان، كريب)
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon">🕌</div>
+                        <div class="product-name">مجموعة الحج والعمرة</div>
+                        <div class="product-desc">
+                            منتجات مخصصة للمناسك الدينية
+                        </div>
+                    </div>
+                </div>
+
+                <div class="price-range">
+                    نطاق الأسعار: من 150 جنيه إلى 1,550 جنيه مصري
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: المنتجات المميزة - الطرح -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>منتجاتنا المميزة: الطرح</h2>
+                <div class="two-column">
+                    <div class="info-box">
+                        <h4>🧕 للمحجبات</h4>
+                        <ul>
+                            <li><strong>Rectangular Scarf:</strong> قطني، شيفون، كويتي، كتان</li>
+                            <li><strong>Squared Scarf:</strong> تصاميم متنوعة</li>
+                            <li><strong>Printed Scarfs:</strong> نقوش عصرية وكلاسيكية</li>
+                            <li><strong>طرح الصلاة:</strong> إسدال بخامات مختلفة</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>👩 للغير محجبات (إكسسوارات)</h4>
+                        <ul>
+                            <li><strong>Silk Scarves:</strong> إسكارفات حريرية أنيقة</li>
+                            <li><strong>Fashion Scarves:</strong> للموضة والإطلالات اليومية</li>
+                            <li><strong>Shawls:</strong> شالات للمناسبات</li>
+                            <li><strong>Beach Scarves:</strong> للرحلات والشاطئ</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">مميزات منتجاتنا:</h3>
+                <div class="product-grid">
+                    <div class="info-box">
+                        <h4>✅ خامات طبيعية</h4>
+                        <p>جميع المنتجات من ألياف طبيعية 100%</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>✅ تصنيع محلي</h4>
+                        <p>مصنوعة بالكامل في مصانعنا المصرية</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>✅ تصاميم عصرية</h4>
+                        <p>نواكب أحدث صيحات الموضة المحتشمة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: الجمهور المستهدف -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>الجمهور المستهدف</h2>
+                <div class="two-column">
+                    <div class="info-box">
+                        <h4>👥 الشريحة الأساسية</h4>
+                        <ul>
+                            <li>النساء المحجبات (18-45 سنة)</li>
+                            <li>الفئة المتوسطة وفوق المتوسطة</li>
+                            <li>المهتمات بالموضة المحتشمة</li>
+                            <li>الباحثات عن الجودة والأناقة</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🎯 شرائح إضافية</h4>
+                        <ul>
+                            <li>غير المحجبات (إسكارفات وشالات)</li>
+                            <li>معتمرات وحاجات (مجموعة خاصة)</li>
+                            <li>محبات السباحة (بوركيني)</li>
+                            <li>الباحثات عن ملابس كاجوال محتشمة</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">خصائص جمهورنا:</h3>
+                <div class="two-column">
+                    <div class="stat-card">
+                        <div class="stat-number">🇪🇬</div>
+                        <div class="stat-label">السوق الرئيسي: مصر والعالم العربي</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">💰</div>
+                        <div class="stat-label">القوة الشرائية: متوسطة إلى عالية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: الاستراتيجية التسويقية -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>الاستراتيجية التسويقية</h2>
+
+                <h3>قنوات التسويق الرقمي:</h3>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <div class="product-icon">📱</div>
+                        <div class="product-name">Instagram</div>
+                        <div class="product-desc">محتوى بصري، ريلز، صور المنتجات</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon">👥</div>
+                        <div class="product-name">Facebook</div>
+                        <div class="product-desc">تفاعل مع العملاء، عروض، إعلانات</div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-icon">💼</div>
+                        <div class="product-name">LinkedIn</div>
+                        <div class="product-desc">التوظيف والعلاقات المهنية</div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">استراتيجية المحتوى:</h3>
+                <div class="two-column">
+                    <div class="info-box">
+                        <h4>✨ المحتوى البصري</h4>
+                        <ul>
+                            <li>جلسات تصوير احترافية للمنتجات</li>
+                            <li>فيديوهات Reels قصيرة وجذابة</li>
+                            <li>Behind the scenes من المصنع</li>
+                            <li>تنسيقات الحجاب والملابس</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🎁 العروض والحملات</h4>
+                        <ul>
+                            <li>عروض موسمية (رمضان، الحج، المواسم)</li>
+                            <li>خصومات للعملاء الدائمين</li>
+                            <li>مسابقات على السوشيال ميديا</li>
+                            <li>برامج الولاء</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: التصنيع والجودة -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>التصنيع والجودة</h2>
+
+                <div class="vision-mission">
+                    <h3 style="color: white; border: none; padding: 0;">🏭 مصانعنا المحلية</h3>
+                    <p style="font-size: 20px; line-height: 1.8; margin-top: 20px;">
+                        نفخر بأننا نُصنّع جميع منتجاتنا بالكامل في منشآتنا الخاصة داخل مصر.
+                        هذا يضمن لنا التحكم الكامل في الجودة ودعم الصناعة المحلية.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 40px;">معايير الجودة:</h3>
+                <div class="two-column">
+                    <div class="info-box">
+                        <h4>✅ المواد الخام</h4>
+                        <ul>
+                            <li>ألياف طبيعية 100%</li>
+                            <li>أقمشة مستوردة من أجود الأنواع</li>
+                            <li>فحص دقيق للخامات قبل التصنيع</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>✅ عملية الإنتاج</h4>
+                        <ul>
+                            <li>رقابة جودة على كل مرحلة</li>
+                            <li>فريق متخصص في التصميم</li>
+                            <li>معدات حديثة ومتطورة</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">منتج مصري</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">✓</div>
+                        <div class="stat-label">فحص جودة دقيق</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: الرؤية والرسالة -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>الرؤية والرسالة</h2>
+
+                <div class="vision-mission">
+                    <h3 style="color: white; border: none; padding: 0;">🎯 رسالتنا</h3>
+                    <p style="font-size: 22px; line-height: 1.8; margin-top: 20px;">
+                        تقديم منتجات عصرية وعملية ذات جودة عالية تناسب المرأة المصرية والعربية،
+                        مع الحفاظ على القيم الاحتشامية ودعم المنتج المحلي.
+                    </p>
+                </div>
+
+                <div class="vision-mission" style="margin-top: 30px;">
+                    <h3 style="color: white; border: none; padding: 0;">🌟 رؤيتنا</h3>
+                    <p style="font-size: 22px; line-height: 1.8; margin-top: 20px;">
+                        أن نصبح العلامة الأولى في مجال الطرح والموضة المحتشمة في الشرق الأوسط،
+                        ونكون الخيار الأول للمرأة العربية التي تبحث عن الأناقة والاحتشام.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 50px;">قيمنا الأساسية:</h3>
+                <div class="two-column">
+                    <div class="info-box">
+                        <h4>💎 الجودة</h4>
+                        <p>نلتزم بأعلى معايير الجودة في كل ما نقدمه</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>🌱 الاستدامة</h4>
+                        <p>ندعم الصناعة المحلية والإنتاج المستدام</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>✨ الابتكار</h4>
+                        <p>نواكب الموضة مع الحفاظ على هويتنا</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>❤️ العملاء</h4>
+                        <p>رضا عملائنا هو أولويتنا الأولى</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: الخطط المستقبلية -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>الخطط المستقبلية والتوسع</h2>
+
+                <h3>خطة التوسع 2025-2027:</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-content">
+                            <strong>التوسع المحلي:</strong> افتتاح 10 فروع جديدة في المحافظات المصرية
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-content">
+                            <strong>التصدير:</strong> بدء التصدير إلى دول الخليج والعالم العربي
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2027</div>
+                        <div class="timeline-content">
+                            <strong>التنوع:</strong> إطلاق خطوط إنتاج جديدة (عبايات فاخرة، مجوهرات محتشمة)
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">مبادرات جديدة:</h3>
+                <div class="two-column">
+                    <div class="info-box">
+                        <h4>🌐 التحول الرقمي</h4>
+                        <ul>
+                            <li>تطوير تطبيق موبايل متكامل</li>
+                            <li>تجربة تسوق افتراضية (AR)</li>
+                            <li>توصيل أسرع للطلبات</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h4>🤝 الشراكات</h4>
+                        <ul>
+                            <li>التعاون مع مؤثرات الموضة</li>
+                            <li>شراكات مع منصات التجارة الإلكترونية</li>
+                            <li>مشاريع CSR ودعم المجتمع</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: روابط التواصل -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>تواصل معنا</h2>
+
+                <div class="link-box">
+                    <span><span class="icon">🌐</span> الموقع الإلكتروني</span>
+                    <a href="https://levoilestores.com" target="_blank">levoilestores.com</a>
+                </div>
+
+                <div class="link-box">
+                    <span><span class="icon">📱</span> Instagram</span>
+                    <a href="https://www.instagram.com/levoilestores" target="_blank">@levoilestores</a>
+                </div>
+
+                <div class="link-box">
+                    <span><span class="icon">👥</span> Facebook</span>
+                    <a href="https://www.facebook.com/levoileofficialwholesale" target="_blank">Le Voile Official Wholesale</a>
+                </div>
+
+                <div class="link-box">
+                    <span><span class="icon">💼</span> LinkedIn</span>
+                    <a href="https://eg.linkedin.com/company/levoilestores" target="_blank">Le Voile Stores</a>
+                </div>
+
+                <div class="link-box">
+                    <span><span class="icon">📍</span> الفروع</span>
+                    <a href="https://levoilestores.com/pages/our-branches" target="_blank">اعرف أقرب فرع ليك</a>
+                </div>
+
+                <div class="two-column" style="margin-top: 50px;">
+                    <div class="info-box">
+                        <h4>📧 للاستفسارات</h4>
+                        <p style="font-size: 18px;">تواصل معنا عبر قنوات التواصل الاجتماعي أو زر أقرب فرع</p>
+                    </div>
+                    <div class="info-box">
+                        <h4>🛒 للطلبات</h4>
+                        <p style="font-size: 18px;">تسوق أونلاين عبر موقعنا الإلكتروني أو زيارة فروعنا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Thank You -->
+        <div class="slide cover-slide">
+            <div class="slide-content">
+                <h1>شكراً لكم</h1>
+                <p class="subtitle" style="font-size: 36px; margin-top: 40px;">Le Voile</p>
+                <p class="tagline" style="margin-top: 30px; font-size: 24px;">
+                    الأناقة تبدأ من الاحتشام
+                </p>
+                <div style="margin-top: 60px; font-size: 20px;">
+                    <p>لمزيد من المعلومات:</p>
+                    <p style="margin-top: 15px; font-weight: 600;">🌐 levoilestores.com</p>
+                    <p style="margin-top: 10px; font-weight: 600;">📱 @levoilestores</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Add print functionality
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+        });
+
+        // Smooth scrolling for better presentation experience
+        document.querySelectorAll('.slide').forEach((slide, index) => {
+            slide.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
